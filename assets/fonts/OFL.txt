@@ -1,0 +1,17 @@
+Fonts bundled in this directory
+================================
+
+NotoNaskhArabic-Regular.ttf
+NotoNaskhArabic-Bold.ttf
+
+These two files are part of the Noto fonts project (Google) and are
+licensed under the SIL Open Font License, Version 1.1 (OFL-1.1), which
+permits free use, redistribution (including inside this project), and
+modification, provided the license terms are followed.
+
+Full license text: https://openfontlicense.org
+(also published at https://scripts.sil.org/OFL)
+
+The OFL text is not reproduced here in full; the canonical text at the
+link above governs. The fonts themselves are unmodified copies of the
+files shipped with the system Noto fonts package.

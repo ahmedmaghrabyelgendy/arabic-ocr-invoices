@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — نظام OCR للفواتير</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>🧾 لوحة التحكم — OCR الفواتير</h1>
+    <span class="user" id="userLine"></span>
+  </div>
+</header>
+
+<div class="wrap" id="loginView">
+  <div class="card login-card">
+    <h2>تسجيل الدخول</h2>
+    <div id="loginError" class="error hidden"></div>
+    <label>اسم المستخدم</label>
+    <input id="username" value="admin" autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="password" type="password" value="1234" autocomplete="current-password">
+    <div style="margin-top:14px"><button class="btn primary" id="loginBtn" style="width:100%">دخول</button></div>
+    <p class="muted" style="margin-top:12px">حسابات تجريبية: أدمن <code>admin / 1234</code> · مستخدم <code>user / 1111</code></p>
+  </div>
+</div>
+
+<div class="wrap hidden" id="appView">
+  <nav class="tabs">
+    <a href="/">الفواتير</a>
+    <a href="/manage" class="active">لوحة التحكم</a>
+    <a href="#" id="logoutLink">تسجيل الخروج</a>
+  </nav>
+
+  <div class="grid" id="stats"></div>
+
+  <div class="card">
+    <h2>الإجماليات حسب التصنيف</h2>
+    <table id="catTable">
+      <thead><tr><th>التصنيف</th><th>عدد الفواتير</th><th>الإجمالي (جنيه)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>قائمة المراجعة — فواتير تحتاج تدقيقاً</h2>
+    <div id="queueMsg" class="muted"></div>
+    <table id="queueTable">
+      <thead><tr><th>#</th><th>المورّد</th><th>التاريخ</th><th>الإجمالي</th><th>الثقة</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>أحدث الفواتير</h2>
+    <table id="recentTable">
+      <thead><tr><th>#</th><th>المورّد</th><th>التاريخ</th><th>التصنيف</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="/manage.js"></script>
+</body>
+</html>

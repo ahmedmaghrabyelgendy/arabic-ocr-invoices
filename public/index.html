@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام OCR للفواتير والإيصالات</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>🧾 نظام OCR للفواتير والإيصالات</h1>
+    <span class="user" id="userLine"></span>
+  </div>
+</header>
+
+<div class="wrap" id="loginView">
+  <div class="card login-card">
+    <h2>تسجيل الدخول</h2>
+    <div id="loginError" class="error hidden"></div>
+    <label>اسم المستخدم</label>
+    <input id="username" value="user" autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="password" type="password" value="1111" autocomplete="current-password">
+    <div style="margin-top:14px"><button class="btn primary" id="loginBtn" style="width:100%">دخول</button></div>
+    <p class="muted" style="margin-top:12px">حسابات تجريبية: مستخدم <code>user / 1111</code> · أدمن <code>admin / 1234</code></p>
+  </div>
+</div>
+
+<div class="wrap hidden" id="appView">
+  <nav class="tabs">
+    <a href="/" class="active">الفواتير</a>
+    <a href="/manage">لوحة التحكم</a>
+    <a href="#" id="logoutLink">تسجيل الخروج</a>
+  </nav>
+
+  <div class="card">
+    <h2>رفع فاتورة جديدة</h2>
+    <div class="dropzone" id="dropzone">
+      <b>اسحب صورة فاتورة هنا أو اضغط للاختيار</b>
+      <div>JPG أو PNG — حتى 10 ميجا</div>
+    </div>
+    <input type="file" id="fileInput" accept="image/png,image/jpeg" class="hidden">
+    <div id="uploadMsg"></div>
+  </div>
+
+  <div class="card">
+    <h2>الفواتير</h2>
+    <div class="row">
+      <div><label>الحالة</label>
+        <select id="fStatus"><option value="">كل الحالات</option><option value="verified">مؤكدة</option><option value="needs_review">تحتاج مراجعة</option><option value="processing">قيد المعالجة</option></select>
+      </div>
+      <div><label>التصنيف</label>
+        <select id="fCategory"><option value="">كل التصنيفات</option></select>
+      </div>
+      <div><label>بحث بالمورّد</label><input id="fVendor" placeholder="اسم المورّد…"></div>
+      <div><label>&nbsp;</label><button class="btn primary" id="filterBtn">بحث</button></div>
+    </div>
+    <div id="listMsg" class="muted" style="margin-top:12px"></div>
+    <table id="invTable">
+      <thead><tr><th>#</th><th>المورّد</th><th>التاريخ</th><th>التصنيف</th><th>الإجمالي</th><th>الثقة</th><th>الحالة</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card hidden" id="detailCard">
+    <h2 id="detailTitle">تفاصيل الفاتورة</h2>
+    <div id="detailMsg"></div>
+    <div class="detail-grid">
+      <div>
+        <h3>صورة الفاتورة</h3>
+        <img id="detailImg" alt="صورة الفاتورة">
+        <h3>النص الخام من OCR</h3>
+        <pre class="raw" id="detailRaw" dir="rtl"></pre>
+      </div>
+      <div>
+        <h3>البيانات المستخرجة (قابلة للتعديل)</h3>
+        <label>المورّد</label><input id="dVendor">
+        <div class="row">
+          <div><label>التاريخ</label><input id="dDate" type="date"></div>
+          <div><label>الإجمالي (جنيه)</label><input id="dTotal" type="number" step="0.01" min="0"></div>
+        </div>
+        <label>التصنيف</label><input id="dCategory">
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="saveBtn">حفظ التعديلات</button>
+          <button class="btn warn" id="verifyBtn">تأكيد الفاتورة</button>
+          <button class="btn" id="reprocessBtn">إعادة قراءة OCR</button>
+        </div>
+        <h3>قواعد التحقق</h3>
+        <div id="validations"></div>
+        <h3>البنود</h3>
+        <table id="itemsTable">
+          <thead><tr><th>البيان</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="row" style="margin-top:10px">
+          <div><input id="newItemName" placeholder="اسم البند"></div>
+          <div><input id="newItemQty" type="number" step="0.01" min="0.01" value="1" placeholder="الكمية"></div>
+          <div><input id="newItemPrice" type="number" step="0.01" min="0" placeholder="سعر الوحدة"></div>
+          <div><button class="btn" id="addItemBtn">إضافة بند</button></div>
+        </div>
+        <h3>التصدير</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="csvBtn">تصدير CSV</button>
+          <button class="btn" id="xlsxBtn">تصدير Excel (كل الفواتير)</button>
+        </div>
+        <h3>سجل التعديلات</h3>
+        <div id="corrections" class="muted"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
